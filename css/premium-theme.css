@@ -1,0 +1,171 @@
+:root {
+  --surface-shadow: 0 12px 36px rgb(31 49 88 / 8%);
+}
+
+:is(h1, h2, h3, h4) { text-wrap: balance; }
+:is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--genx-primary);
+  outline-offset: 3px;
+}
+
+.site-header { box-shadow: 0 6px 22px #211d490c; }
+.btn { border-radius: 10px; }
+
+.hero {
+  padding-block: clamp(2.5rem, 5vw, 5rem);
+}
+.hero::before, .hero::after, .hero-orb { display: none; }
+.hero .hero-grid {
+  width: min(1320px, calc(100% - 72px));
+  min-height: 0;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 5vw, 76px);
+}
+.hero-copy { padding: 0; }
+.hero-copy h1 {
+  margin: 12px 0 16px;
+  font-size: clamp(2.7rem, 4.1vw, 4.4rem);
+  line-height: 1.04;
+  text-wrap: wrap;
+}
+.hero-copy h1 em { font-style: normal; }
+.hero-copy .eyebrow { font-size: .76rem; }
+.hero-lead { max-width: 34rem; font-size: clamp(1rem, 1.3vw, 1.2rem); }
+.hero-copy .script-line { font: 600 1rem 'DM Sans', sans-serif; }
+.hero-actions { margin-top: 1.5rem; }
+.hero-art { min-height: 0; }
+.hero .lab-card {
+  width: 100%;
+  height: clamp(340px, 34vw, 510px);
+  border-radius: 24px;
+  clip-path: none;
+  box-shadow: 0 22px 50px #211d491f;
+}
+.hero-lab-photo { object-position: 52% center; }
+
+:is(.service-card, .package-card, .contact-card, .value-card, .blog-card) {
+  border-radius: 16px;
+  box-shadow: var(--surface-shadow);
+}
+:is(.service-card, .package-card, .value-card, .blog-card):hover {
+  box-shadow: 0 16px 34px #211d491f;
+}
+:is(.service-card, .package-card) h3 { font-size: clamp(1rem, 1.25vw, 1.2rem); }
+.services-reference-grid { gap: clamp(10px, 1.5vw, 22px); }
+.services-reference-grid .service-card {
+  padding: 10px;
+  box-shadow: var(--surface-shadow);
+}
+.services-reference-grid .service-card-link {
+  grid-template-rows: clamp(90px, 12vw, 150px) auto auto 1fr;
+}
+.services-reference-grid .service-art {
+  height: 100%;
+  border-radius: 9px;
+}
+.services-reference-grid .service-card h3 { font-size: clamp(.94rem, 1.4vw, 1.13rem); }
+.services-reference-grid .service-card p { font-size: .875rem; }
+.services-reference-grid .service-learn { font-size: .8rem; }
+.services-reference-grid .service-card-link > :not(img) { grid-column: 1 / -1; padding-inline: 4px; }
+.services-reference-grid + h2 { margin-top: 2.5rem; }
+
+.services-hero-arcs { opacity: .25; }
+.appointment-grid { gap: clamp(24px, 5vw, 72px); }
+.booking-form {
+  border-radius: 18px;
+  padding: clamp(16px, 3vw, 34px);
+  box-shadow: var(--surface-shadow);
+}
+.form-grid label { font-size: .875rem; }
+.form-head small, .form-status { font-size: .8125rem; }
+.form-grid :is(input, select, textarea) {
+  min-width: 0;
+  min-height: 44px;
+  border-radius: 9px;
+  font-size: 1rem;
+}
+.form-grid :is(input, select, textarea):focus {
+  box-shadow: 0 0 0 3px #087fcb1a;
+}
+.visit-dialog {
+  border-radius: 20px;
+  box-shadow: 0 20px 70px #211d4940;
+}
+.visit-dialog::backdrop { backdrop-filter: blur(3px); }
+.visit-dialog h2 { font-size: clamp(1.35rem, 3vw, 1.9rem); }
+.site-search-form { box-shadow: 0 5px 19px #211d490c; }
+.site-search-form input { font-size: 1rem; }
+
+.site-quick-links {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  z-index: 20;
+  transform: translateY(-50%);
+  width: 104px;
+  border: 1px solid var(--line);
+  border-right: 0;
+  border-radius: 14px 0 0 14px;
+  background: #fff;
+  box-shadow: -4px 5px 20px #211d4926;
+  overflow: hidden;
+}
+.site-quick-links a {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  padding: 12px 8px;
+  color: var(--genx-navy);
+  font-size: .8125rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+.site-quick-links a + a { border-top: 1px solid var(--line); }
+.site-quick-links a:hover { background: #f1f8ff; color: var(--genx-deep-blue); }
+.site-quick-links a:focus-visible { outline-offset: -4px; }
+.appointment-quick-icon {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 21px;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  color: var(--genx-primary);
+}
+.appointment-quick-icon::before { content: ''; align-self: start; width: 100%; border-top: 2px solid; margin-top: 3px; }
+.appointment-quick-icon::after { content: ''; width: 8px; height: 5px; border: solid; border-width: 0 0 2px 2px; transform: translateY(-2px) rotate(-45deg); }
+.radiology-quick-icon, .centre-quick-icon {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid currentColor;
+  color: var(--genx-primary);
+}
+.radiology-quick-icon { border-radius: 4px; }
+.radiology-quick-icon::after { content: ''; width: 8px; height: 8px; border: 1px solid; border-radius: 50%; }
+.centre-quick-icon { border-radius: 50% 50% 50% 0; transform: rotate(-45deg) scale(.9); }
+.centre-quick-icon::after { content: ''; width: 6px; height: 6px; border: 1.5px solid; border-radius: 50%; }
+
+@media (max-width: 800px) {
+  .hero .hero-grid { width: calc(100% - 32px); grid-template-columns: 1fr; gap: 20px; }
+  .hero .lab-card { height: clamp(220px, 60vw, 390px); border-radius: 18px; }
+  .hero-art { margin-top: 0; }
+  .hero-copy h1 { font-size: clamp(2.1rem, 8vw, 3.25rem); }
+  .hero-actions .btn { min-height: 44px; }
+  .appointment-grid { grid-template-columns: minmax(0, 1fr); }
+  .site-quick-links { width: 76px; }
+  .site-quick-links a { padding: 9px 4px; font-size: .6875rem; }
+}
+@media (max-width: 410px) {
+  .visit-dialog { padding: 1rem; }
+  .visit-dialog .booking-form { padding: 12px; }
+  .visit-dialog .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-copy .eyebrow { font-size: .67rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-updates-track { animation: none; }
+}

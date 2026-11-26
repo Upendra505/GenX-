@@ -3,6 +3,7 @@
 .package-dialog-panel{position:relative;max-height:90dvh;overflow:auto;border-radius:22px;overscroll-behavior:contain}
 .package-dialog-close{position:sticky;z-index:2;float:right;top:12px;margin:12px 12px -48px 0;width:38px;height:38px;border:1px solid #d9e9f4;border-radius:50%;background:#fff;color:#14224f;box-shadow:0 4px 14px #14224f22;font-size:16px;cursor:pointer}
 .package-dialog-content{display:grid;grid-template-columns:minmax(220px,.82fr) minmax(0,1.18fr);min-height:450px}
+.package-dialog-text-only .package-dialog-content{grid-template-columns:minmax(0,1fr);min-height:0}
 .package-dialog-image{width:100%;height:100%;min-height:450px;max-height:680px;object-fit:cover;background:#eaf5fb}
 .package-dialog-copy{padding:36px 30px 26px;min-width:0}
 .package-dialog-copy .package-type{display:block;color:#087fcB;font-size:10px;font-weight:800;letter-spacing:.12em}

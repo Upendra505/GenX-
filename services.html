@@ -22,7 +22,9 @@
     <link rel="stylesheet" href="css/nav-icons.css">
     <link rel="stylesheet" href="css/nav-icon-only.css">
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" crossorigin="anonymous">
-<link rel="stylesheet" href="css/mobile-fixes.css"></head>
+<link rel="stylesheet" href="css/mobile-fixes.css"><link rel="stylesheet" href="css/premium-theme.css">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64">
+</head>
 <body>
     <div id="site-header"></div>
 
@@ -35,7 +37,7 @@
                     <div class="eyebrow">OUR SERVICES</div>
                     <h1>Everything you need,<br><em>under one roof.</em></h1>
                     <p>From routine check-ups to advanced diagnostics, our comprehensive services ensure you and your family receive the best care.</p>
-                    <a class="btn btn-primary" href="#services-list">Explore Our Services <span aria-hidden="true">→</span></a>
+                    <a class="btn btn-primary" href="#imaging-services">Explore Our Services <span aria-hidden="true">→</span></a>
                 </div>
             </div>
         </section>
@@ -43,6 +45,9 @@
         <section class="section page-content services-reference-content">
             <div class="container">
                 <p id="search-summary" class="search-summary" aria-live="polite"></p>
+                <h2>Radiology &amp; Cardiac Diagnostics</h2>
+                <div id="imaging-services" class="service-detail-grid services-reference-grid"></div>
+                <h2>Laboratory &amp; Other Diagnostic Services</h2>
                 <div id="services-list" class="service-detail-grid services-reference-grid"></div>
             </div>
         </section>
@@ -55,7 +60,7 @@
                         <div class="eyebrow eyebrow-light">AT-HOME CONVENIENCE</div>
                         <h2>Need a home collection?</h2>
                         <p>Book now for convenient sample collection<br>at your home.</p>
-                        <a class="btn btn-white" href="index.html#appointment">Request a Visit <span aria-hidden="true">→</span></a>
+                        <a class="btn btn-white" href="#appointment">Request a Visit <span aria-hidden="true">→</span></a>
                     </div>
                     <div class="collection-features">
                         <article><i class="fas fa-stethoscope"></i><b>Expert<br>Doctors</b><small>Skilled professionals<br>for your care.</small></article>
@@ -68,12 +73,13 @@
                 </div>
             </div>
         </section>
-    </main>
+    <section class="section appointment-section" id="appointment" aria-label="Book an appointment"></section>
+</main>
 
     <div id="site-footer"></div>
 
     <script src="js/main.js"></script>
     <script src="js/navigation.js"></script>
-    <script src="js/search.js"></script>
+    <script src="js/booking-form.js"></script><script src="js/packages.js"></script><script src="js/diagnostics.js"></script><script src="js/appointment.js"></script><script src="js/search.js"></script>
 </body>
 </html>

@@ -1,4 +1,7 @@
 (() => {
+  document.querySelectorAll('a[href="#service-booking"]').forEach(link => {
+    link.href = `${location.pathname}#service-booking`;
+  });
   const slug = location.pathname.split('/').pop().replace(/\.html$/i, '');
   const pageName = document.querySelector('.service-breadcrumb [aria-current="page"]')?.textContent.trim() || 'Diagnostic Service';
   const catalog = [

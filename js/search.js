@@ -1,1 +1,68 @@
-(()=>{const params=new URLSearchParams(location.search),query=params.get('search')?.trim()||'';const norm=s=>String(s).toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const match=(text,q)=>norm(text).includes(norm(q));const form=document.querySelector('#site-search'),input=document.querySelector('#genx-search-input'),results=document.querySelector('#search-results');function searchData(q){const out=[];GENX.services.forEach(s=>{if(match(s[0]+' '+s[2],q))out.push({label:s[0],type:'Diagnostic service',url:'services.html?search='+encodeURIComponent(s[0])})});(typeof PACKAGES!=='undefined'?PACKAGES:[]).forEach(p=>{if(match(p.name+' '+p.type+' '+p.tests.join(' '),q))out.push({label:p.name,type:p.tests.some(t=>match(t,q))?'Health package · test match':'Health package',url:'packages.html?search='+encodeURIComponent(p.name)})});return out.slice(0,8)}function render(q){if(!results)return;const clean=q.trim();if(clean.length<2){results.hidden=true;results.innerHTML='';return}const items=searchData(clean);results.innerHTML=items.length?items.map(x=>`<a role="option" href="${x.url}"><span><small>${x.type}</small><b>${x.label}</b></span><strong>↗</strong></a>`).join(''):'<p class="search-no-results">No matching GENX service or package found. Try another term or call 97010 55516.</p>';results.hidden=false}form?.addEventListener('submit',e=>{e.preventDefault();render(input.value);results?.scrollIntoView({block:'nearest',behavior:'smooth'})});input?.addEventListener('input',()=>render(input.value));input?.addEventListener('keydown',e=>{if(e.key==='Escape'){results.hidden=true;input.blur()}});document.querySelectorAll('[data-query]').forEach(b=>b.addEventListener('click',()=>{if(!input)return;input.value=b.dataset.query;render(input.value);input.focus()}));document.addEventListener('click',e=>{if(results&&!e.target.closest('.search-workarea'))results.hidden=true});if(query){const summary=document.querySelector('#search-summary');if(summary)summary.textContent=`Showing matches for “${query}”.`;if(location.pathname.endsWith('packages.html')){document.querySelectorAll('#all-packages .package-card').forEach(card=>card.hidden=!match(card.textContent,query));const count=[...document.querySelectorAll('#all-packages .package-card')].filter(x=>!x.hidden).length;if(summary&&count===0)summary.textContent=`No packages found for “${query}”. Call 97010 55516 and our team can help.`}if(location.pathname.endsWith('services.html')){document.querySelectorAll('#services-list .service-card').forEach(card=>card.hidden=!match(card.textContent,query));const count=[...document.querySelectorAll('#services-list .service-card')].filter(x=>!x.hidden).length;if(summary&&count===0)summary.textContent=`No services found for “${query}”. Call 97010 55516 and our team can help.`}}})();
+(() => {
+  const normalize = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  const matches = (text, query) => normalize(query).split(' ').every(term => normalize(text).includes(term));
+  const query = new URLSearchParams(location.search).get('search')?.trim();
+  const summary = document.querySelector('#search-summary');
+  if (query && summary) {
+    const cards = [...document.querySelectorAll('#all-packages .package-card, main .service-card')];
+    cards.forEach(card => { card.hidden = !matches(card.textContent, query); });
+    summary.textContent = cards.some(card => !card.hidden)
+      ? `Showing matches for “${query}”.`
+      : `No matches for “${query}”. Call 97010 55516 and our team can help.`;
+  }
+
+  const form = document.querySelector('#site-search');
+  if (!form) return;
+  const input = document.querySelector('#genx-search-input');
+  const results = document.querySelector('#search-results');
+  const keywords = name => `${name} ${diagnosticAliases.get(name) || ''}`;
+  const options = [
+    ...appointmentGroups.flatMap(([group, names]) => names.map(name => ({
+      name, type: group, terms: keywords(name), field: 'service'
+    }))),
+    ...PACKAGES.map(pkg => ({
+      name: pkg.name, type: 'Health package', terms: `${pkg.name} ${pkg.type} ${pkg.tests.map(keywords).join(' ')}`, field: 'package'
+    }))
+  ];
+
+  function render() {
+    const value = input.value.trim();
+    results.replaceChildren();
+    results.hidden = value.length < 2 || !normalize(value);
+    if (results.hidden) return;
+    const hits = options.filter(option => matches(option.terms, value));
+    hits.sort((a, b) => Number(matches(b.name, value)) - Number(matches(a.name, value)));
+    if (!hits.length) {
+      const message = document.createElement('p');
+      message.className = 'search-no-results';
+      message.textContent = 'No matches. Try another term or request an appointment for an unlisted laboratory test.';
+      results.append(message);
+    }
+    for (const option of hits) {
+      const link = document.createElement('a');
+      link.href = `index.html?${option.field}=${encodeURIComponent(option.name)}#appointment`;
+      const title = document.createElement('b');
+      title.textContent = option.name;
+      const type = document.createElement('small');
+      type.textContent = option.type;
+      const label = document.createElement('span');
+      label.append(type, title);
+      link.append(label);
+      results.append(link);
+    }
+  }
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    render();
+  });
+  input.addEventListener('input', render);
+  document.querySelectorAll('[data-query]').forEach(button => button.addEventListener('click', () => {
+    input.value = button.dataset.query;
+    render();
+    input.focus();
+  }));
+  document.addEventListener('click', event => {
+    if (!event.target.closest('.search-workarea')) results.hidden = true;
+  });
+})();
